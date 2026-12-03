@@ -1,0 +1,21 @@
+/* OilaJadval uchun qo'shimcha sodda stillar */
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.day-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.day-btn:active {
+  transform: scale(0.97);
+}
+
+.task-card {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.task-card:hover {
+  border-color: #c7d2fe;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OilaJadval — Oilaviy kun tartibi</title>
+  <!-- Darsdagi Tailwind CSS CDN ulanishi -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- 1-BLOK: Sayt sarlavhasi va hafta kunlari tugmalari -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-2xl font-bold text-indigo-600">OilaJadval</h1>
+        <p class="text-sm text-slate-500">Oiladagi dars, to‘garak, xarid va muhim ishlar jadvali</p>
+      </div>
+      <span class="inline-block w-fit text-xs font-medium bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">
+        Haftalik oilaviy reja
+      </span>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Hafta kunlari navigatsiyasi -->
+    <nav id="day-tabs" aria-label="Hafta kunlari" class="flex flex-wrap gap-2">
+      <button type="button" data-day="Dushanba" class="day-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm">
+        Dushanba
+      </button>
+      <button type="button" data-day="Seshanba" class="day-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50">
+        Seshanba
+      </button>
+      <button type="button" data-day="Chorshanba" class="day-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50">
+        Chorshanba
+      </button>
+      <button type="button" data-day="Payshanba" class="day-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50">
+        Payshanba
+      </button>
+      <button type="button" data-day="Juma" class="day-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50">
+        Juma
+      </button>
+      <button type="button" data-day="Shanba" class="day-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50">
+        Shanba
+      </button>
+      <button type="button" data-day="Yakshanba" class="day-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50">
+        Yakshanba
+      </button>
+    </nav>
+
+    <!-- Asosiy kontent: telefonda forma tepada, katta ekranda o'ng yonda -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 2-BLOK: Kiritish formasi -->
+      <aside aria-labelledby="form-heading" class="order-1 lg:order-2 lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 id="form-heading" class="text-lg font-bold text-slate-900 mb-4">
+          Yangi ish qo‘shish
+        </h2>
+
+        <form id="schedule-form" class="space-y-4" novalidate>
+          <p id="form-error" role="alert" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+          <div>
+            <label for="day" class="block text-sm font-medium text-slate-700 mb-1">
+              Hafta kuni
+            </label>
+            <select id="day" name="day" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Dushanba">Dushanba</option>
+              <option value="Seshanba">Seshanba</option>
+              <option value="Chorshanba">Chorshanba</option>
+              <option value="Payshanba">Payshanba</option>
+              <option value="Juma">Juma</option>
+              <option value="Shanba">Shanba</option>
+              <option value="Yakshanba">Yakshanba</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="person" class="block text-sm font-medium text-slate-700 mb-1">
+              Kim uchun
+            </label>
+            <input
+              id="person"
+              name="person"
+              type="text"
+              list="family-members"
+              placeholder="Masalan: Azizbek"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              required
+            >
+            <datalist id="family-members">
+              <option value="Azizbek">
+              <option value="Malika">
+              <option value="Ona">
+              <option value="Dada">
+            </datalist>
+          </div>
+
+          <div>
+            <label for="task" class="block text-sm font-medium text-slate-700 mb-1">
+              Ish nomi
+            </label>
+            <input
+              id="task"
+              name="task"
+              type="text"
+              placeholder="Masalan: Ingliz tili to‘garagi"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              required
+            >
+          </div>
+
+          <div>
+            <label for="time" class="block text-sm font-medium text-slate-700 mb-1">
+              Vaqt
+            </label>
+            <input
+              id="time"
+              name="time"
+              type="time"
+              value="09:00"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              required
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer"
+          >
+            Jadvalga qo‘shish
+          </button>
+        </form>
+      </aside>
+
+      <!-- 3-BLOK: Tanlangan kunning ishlari ro'yxati -->
+      <section aria-labelledby="schedule-heading" class="order-2 lg:order-1 lg:col-span-8 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="schedule-heading" class="text-xl font-bold text-slate-900">
+            Dushanba kungi ishlar
+          </h2>
+          <span id="task-count" class="text-sm font-medium text-slate-500 bg-slate-200/70 px-3 py-1 rounded-full">
+            4 ta ish
+          </span>
+        </div>
+
+        <!-- Ishlar ro'yxati script.js orqali shu yerga chiziladi -->
+        <ul id="task-list" class="space-y-3"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
